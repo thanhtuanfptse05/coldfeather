@@ -1,0 +1,46 @@
+name: Báo bug
+description: Ghi một lỗi để sửa theo quy trình bug-fix
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ
+      options:
+        - "P0: mất/nhân đôi đồ, server sập, gian lận, không vào được game"
+        - "P1: tính năng chính hỏng"
+        - "P2: lỗi nhỏ có cách né"
+        - "P3: hình ảnh, chữ, cảm giác"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản game
+      description: Số ở góc dưới phải màn hình, ví dụ v0.0.1
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Bước tái hiện
+      placeholder: "1. Vào trận\n2. Mở thùng\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Mong đợi
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Thực tế
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log hoặc ảnh
+      description: Dòng đỏ trong Output / Developer Console (F9), ảnh chụp màn hình

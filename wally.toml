@@ -1,0 +1,12 @@
+[package]
+name = "thanhtuanfptse05/coldfeather"
+version = "0.0.1"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+# Thư viện dùng chung (client + server). Thêm ở PR riêng, ghi lý do trong PR.
+[dependencies]
+
+# Thư viện chỉ chạy trên server. ProfileStore được thêm ở task C2.2.
+[server-dependencies]

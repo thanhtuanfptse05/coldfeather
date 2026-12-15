@@ -3,7 +3,7 @@
 - **Mã task:** S0 (bước chuẩn bị, trước giai đoạn 0)
 - **Người làm:** Claude
 - **Nhánh:** `claude/project-thread-e0bj2r`
-- **Trạng thái:** Chờ duyệt
+- **Trạng thái:** Đã duyệt (Tuán, 2026-12-15)
 
 ## Mục tiêu
 
@@ -34,7 +34,7 @@ Gameplay (camera, bắn, địch), UI thật, ProfileStore (thêm ở giai đo�
 
 ## Cách xem (bạn tự làm, khoảng 10 phút)
 
-1. Trên GitHub, mở PR: 5 dấu tích CI đều xanh.
+1. Trên GitHub, mở PR: 6 dấu tích CI đều xanh (5 bước kiểm tra + vùng sở hữu file).
 2. Trên máy bạn:
    ```
    git clone https://github.com/thanhtuanfptse05/coldfeather
@@ -52,7 +52,7 @@ Claude không mở được Studio từ máy chủ đám mây, nên bằng chứ
 
 ## Tiêu chí đạt
 
-- [ ] CI xanh cả 5 bước trên PR
+- [ ] CI xanh cả 6 bước trên PR
 - [ ] Máy bạn chạy được `rokit install`, `wally install`, `rojo serve` không lỗi
 - [ ] Play trong Studio thấy 2 dòng "started" và số phiên bản, Output không có dòng đỏ
 - [ ] `AGENTS.md` và brief X0.1, X0.2 đủ rõ để bạn dán cho Codex mà không cần giải thích thêm
