@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: CompeyDev/setup-rokit@v0.2.1
-      - run: stylua --check src tests tools
+      - run: stylua --check src tests tools scripts
 
   lint:
     name: Lint (selene)
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: CompeyDev/setup-rokit@v0.2.1
-      - run: selene src tests tools
+      - run: selene src tests tools scripts
 
   types:
     name: Kiểm kiểu (luau-lsp strict)
@@ -79,10 +79,14 @@ jobs:
       - run: |
           mkdir -p build
           rojo build default.project.json --output build/Coldfeather.rbxl
+      - name: Xuất bảng dịch CSV
+        run: lune run scripts/export-localization
       - uses: actions/upload-artifact@v4
         with:
           name: Coldfeather-place
-          path: build/Coldfeather.rbxl
+          path: |
+            build/Coldfeather.rbxl
+            build/localization.csv
           retention-days: 14
 
   ownership:

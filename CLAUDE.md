@@ -17,18 +17,19 @@ Coldfeather là game Roblox top-down PvE extraction shooter, co-op 1-4 người.
 
 Tuán yêu cầu game hỗ trợ được mọi ngôn ngữ mà Roblox hỗ trợ. Từ dòng code đầu tiên:
 
-- **Không viết cứng chữ hiển thị cho người chơi** trong code hay UI (`.Text = "Nhặt"` là sai). Mọi chữ đi qua khóa chuỗi, ví dụ `hud.ammo`, `loot.take_all`, tra bằng module dịch dùng chung (`Shared/Util/Text`, làm ở task S0.1).
+- **Không viết cứng chữ hiển thị cho người chơi** trong code hay UI (`.Text = "Nhặt"` là sai). Mọi chữ đi qua khóa chuỗi, ví dụ `hud.ammo`, `loot.take_all`, tra bằng module dịch dùng chung `Shared/Util/Text` (`Text.get`, `Text.number`, `Text.onLanguageChanged`). Chi tiết: `docs/localization.md`.
 - Nguồn chuỗi là một bảng duy nhất: tiếng Anh (`en`, ngôn ngữ gốc) và tiếng Việt (`vi`) viết tay. Bảng được nạp vào `LocalizationService` dưới dạng `LocalizationTable`, nên các ngôn ngữ khác dùng dịch tự động của Roblox và chỉnh tay dần trên Creator Dashboard. Mỗi người chơi thấy chữ theo ngôn ngữ họ chọn trong Roblox.
 - Khóa chuỗi: `khu_vực.tên_ngắn`, chữ thường, snake_case. Không ghép câu bằng cách nối chuỗi; dùng tham số có tên: `"Còn {count} viên"`, vì thứ tự từ khác nhau giữa các ngôn ngữ. Số nhiều, ngày giờ, số và tiền định dạng qua module dịch, không tự ghép.
 - **UI co giãn theo độ dài chữ:** chừa ít nhất 40% chiều dài cho chữ dịch (tiếng Đức, tiếng Nga dài hơn tiếng Anh nhiều), dùng `AutomaticSize`, `UITextSizeConstraint`, không cắt chữ. Icon thay chữ ở chỗ chật.
 - Font phải có đủ ký tự cho tiếng Việt và để Roblox tự thay font cho chữ Trung, Nhật, Hàn, Ả Rập, Thái. Không vẽ chữ vào ảnh hay texture.
 - Tên item, súng, địch trong `Data/` là khóa chuỗi (`item.bandage.name`), không phải chữ hiển thị.
-- Chuỗi chỉ dành cho log, lỗi nội bộ, Output không cần dịch.
+- ScreenGui do code tạo đặt `AutoLocalize = false` (chữ đã dịch qua `Text.get`, tránh Roblox dịch lần hai).
+- Chuỗi chỉ dành cho log, lỗi nội bộ, Output không cần dịch. Trường hợp hiếm phải gán chữ trực tiếp: ghi chú `-- i18n-ignore: <lý do>` trên cùng dòng.
 - Mỗi phiếu demo có UI phải có tiêu chí "chuyển ngôn ngữ sang English và một ngôn ngữ khác, chữ không tràn, không còn chữ tiếng Việt viết cứng".
 
 ## Vùng được sửa
 
-Xem `docs/OWNERSHIP.md`. Tóm tắt: Claude sửa `src/Server`, `src/Client`, `src/Shared/Contracts`, `src/Shared/Util`, `tests/`, `docs/tasks/`, file cấu hình, `.github/`, `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`.
+Xem `docs/OWNERSHIP.md`. Tóm tắt: Claude sửa `src/Server`, `src/Client`, `src/Shared/Contracts`, `src/Shared/Util`, `src/Shared/Localization`, `scripts/`, `tests/`, `docs/tasks/`, file cấu hình, `.github/`, `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`.
 **Không sửa** `assets/`, `tools/`, `src/Shared/Data/` (của Codex), trừ PR đổi hợp đồng có tăng `Contracts/Version.luau`. Không bao giờ đụng `assets/maps/` (của Tuán).
 
 ## Cấu trúc
@@ -41,7 +42,9 @@ src/Client/Controllers/            mỗi Controller một file
 src/Client/UI/                     màn hình UI
 src/Shared/Contracts/              hợp đồng chung với Codex (Types, Assets, Ids, Version, sau này Remotes, UIActions)
 src/Shared/Data/                   dữ liệu game (Codex), khai báo kiểu từ Contracts/Types
-src/Shared/Util/                   Loader, Log, tiện ích
+src/Shared/Util/                   Loader, Log, Text (module dịch), tiện ích
+src/Shared/Localization/           bảng chuỗi en/vi (Strings) và logic thuần (Format)
+scripts/                           script Lune của Claude (xuất CSV dịch...)
 tests/                             test Lune: tests/*.spec.luau
 ```
 
