@@ -18,10 +18,10 @@ function Format.fill(template: string, args: { [string]: any }?): string
 	if args == nil then
 		return template
 	end
-	local filled = string.gsub(template, "{([%w_]+)}", function(name: string): string?
+	local filled = string.gsub(template, "{([%w_]+)}", function(name: string): string
 		local value = args[name]
 		if value == nil then
-			return nil
+			return `\{{name}\}`
 		end
 		return tostring(value)
 	end)
