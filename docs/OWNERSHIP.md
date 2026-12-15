@@ -8,6 +8,7 @@ CI (job "Vùng sở hữu file", script `.github/scripts/check-ownership.sh`) ch
 | `src/Server/`, `src/Client/` | Claude | Service, Controller, UI |
 | `src/Shared/Contracts/` | Claude | Hợp đồng chung. Codex chỉ đọc, cần gì thì ghi `docs/contract-requests.md` |
 | `src/Shared/Util/`, `src/Shared/GameVersion.luau` | Claude | |
+| `src/Shared/Prototype/`, `src/Server/Prototype/`, `src/Client/Prototype/` | Claude | Code và số liệu TẠM của bản chơi thử CP1 (map xám). Sẽ thay bằng `Data/` của Codex và map của Tuán |
 | `src/Shared/Localization/` | Claude | Bảng chuỗi en/vi. Codex đề xuất chữ trong mô tả PR |
 | `scripts/` | Claude | Script Lune (xuất CSV dịch...) |
 | `src/Shared/Data/` | Codex | Dữ liệu item, súng, địch, loot. Claude chỉ sửa trong PR đổi hợp đồng |

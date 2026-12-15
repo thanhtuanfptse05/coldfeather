@@ -3,7 +3,7 @@
 - **Mã task:** CP1 (bản chơi thử khối xám, gộp phần code của giai đoạn 0 và 1 ở mức tối thiểu)
 - **Người làm:** Claude
 - **Nhánh:** `claude/project-thread-mree4m` (dựa trên nhánh của PR 1, sẽ rebase lên `main` khi PR 1 merge)
-- **Trạng thái:** Chờ duyệt
+- **Trạng thái:** Đã duyệt (Tuán, 2026-12-15)
 
 ## Mục tiêu
 
