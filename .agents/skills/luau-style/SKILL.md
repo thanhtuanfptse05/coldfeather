@@ -13,6 +13,6 @@ description: Dùng khi viết hoặc sửa bất kỳ file Luau nào trong Coldf
 - Kiểu: khai báo `export type` cho dữ liệu đi qua ranh giới module. Tránh `any`; nếu bắt buộc thì cast tại một chỗ và ghi lý do.
 - Module dùng chung Studio + Lune (Contracts, logic thuần): require bằng chuỗi tương đối `require("./Types")`, không chạm `game`, `script`, `workspace`.
 - Code chạy trong Studio require module khác qua instance: `require(ReplicatedStorage.Shared.Util.Log)`.
-- Chuỗi hiển thị cho người chơi không viết cứng rải rác (sẽ có bảng chuỗi tiếng Việt và tiếng Anh ở C4.3); log và lỗi nội bộ viết tiếng Việt được.
+- Chữ hiển thị cho người chơi luôn qua khóa chuỗi và module dịch (xem mục "hỗ trợ mọi ngôn ngữ" trong CLAUDE.md). Log và lỗi nội bộ viết tiếng Việt được.
 - Log qua `Shared/Util/Log`. Không để `print` gỡ lỗi trong PR.
 - Không tạo instance mỗi frame trong vòng lặp nóng; tái sử dụng.

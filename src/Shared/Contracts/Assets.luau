@@ -76,7 +76,13 @@ Assets.Kip = table.freeze({
 	rootSize = { x = 2.2, y = 4, z = 2 },
 	maxTris = 3000,
 	parts = {
-		part("LeftFoot", { 0.6, 0.4, 0.8 }, { 0, 0.4 }, { "boot_black" }, { note = "Ủng, mũi hơi nhô ra trước" }),
+		part(
+			"LeftFoot",
+			{ 0.6, 0.4, 0.8 },
+			{ 0, 0.4 },
+			{ "boot_black" },
+			{ note = "Ủng, mũi hơi nhô ra trước" }
+		),
 		part("RightFoot", { 0.6, 0.4, 0.8 }, { 0, 0.4 }, { "boot_black" }),
 		part(
 			"Torso",
@@ -110,13 +116,7 @@ Assets.Kip = table.freeze({
 			{ "signal_orange", "night", "boot_black" },
 			{ optional = true, tolerance = 0.2 }
 		),
-		part(
-			"Scarf",
-			{ 2.0, 0.4, 1.9 },
-			{ 2.0, 2.5 },
-			{ "night" },
-			{ optional = true, tolerance = 0.2 }
-		),
+		part("Scarf", { 2.0, 0.4, 1.9 }, { 2.0, 2.5 }, { "night" }, { optional = true, tolerance = 0.2 }),
 		part(
 			"ScarfTail",
 			{ 0.4, 0.9, 0.3 },
@@ -166,11 +166,7 @@ export type CheckOptions = {
 }
 
 -- Kiểm tra file meta của một nhân vật theo luật. Trả về danh sách lỗi (rỗng = đạt).
-function Assets.checkCharacterMeta(
-	meta: Types.AssetMeta,
-	rule: Types.CharacterRule,
-	options: CheckOptions?
-): { string }
+function Assets.checkCharacterMeta(meta: Types.AssetMeta, rule: Types.CharacterRule, options: CheckOptions?): { string }
 	local blockout = options ~= nil and options.blockout == true
 	local errors: { string } = {}
 	local function fail(message: string)

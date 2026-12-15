@@ -5,7 +5,7 @@
 
 local Ids = {}
 
-Ids.Prefixes = table.freeze({
+local Prefixes: { [string]: string } = table.freeze({
 	char = "char_", -- nhân vật người chơi và NPC ở căn cứ
 	wpn = "wpn_", -- súng
 	ammo = "ammo_", -- đạn
@@ -16,6 +16,7 @@ Ids.Prefixes = table.freeze({
 	prop = "prop_", -- vật trong map
 	build = "build_", -- công trình căn cứ
 })
+Ids.Prefixes = Prefixes
 
 -- Trả về true nếu id đúng quy ước.
 function Ids.isValid(id: string): boolean
@@ -28,7 +29,7 @@ function Ids.isValid(id: string): boolean
 	if string.find(id, "__", 1, true) or string.sub(id, -1) == "_" then
 		return false
 	end
-	for _, prefix in Ids.Prefixes do
+	for _, prefix in Prefixes do
 		if string.sub(id, 1, #prefix) == prefix and #id > #prefix then
 			return true
 		end
@@ -41,7 +42,7 @@ function Ids.kindOf(id: string): string?
 	if not Ids.isValid(id) then
 		return nil
 	end
-	for kind, prefix in Ids.Prefixes do
+	for kind, prefix in Prefixes do
 		if string.sub(id, 1, #prefix) == prefix then
 			return kind
 		end

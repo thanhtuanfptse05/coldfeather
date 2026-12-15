@@ -27,6 +27,7 @@ Từng bước đánh số, bắt đầu từ `git checkout <nhánh>`. Ghi rõ s
 ## Tiêu chí đạt
 - [ ] Tiêu chí đo được, Tuán tự đánh dấu được
 - [ ] Output Studio không có dòng đỏ
+- [ ] (Nếu có UI) Đổi ngôn ngữ sang English và một ngôn ngữ khác: chữ không tràn, không còn chữ viết cứng
 - [ ] CI xanh
 
 ## Câu hỏi cho Tuán (nếu có)

@@ -23,7 +23,7 @@ function VersionLabelController:Start()
 	label.Position = UDim2.new(1, -8, 1, -6)
 	label.Size = UDim2.fromOffset(120, 16)
 	label.BackgroundTransparency = 1
-	label.Font = Enum.Font.Montserrat
+	label.FontFace = Font.fromName("Montserrat")
 	label.TextSize = 12
 	label.TextColor3 = Color3.fromRGB(255, 255, 255)
 	label.TextTransparency = 0.45

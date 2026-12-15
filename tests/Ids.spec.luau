@@ -9,19 +9,21 @@ return function(t)
 	end)
 
 	t.test("ID sai quy ước bị từ chối", function()
-		for _, id in {
-			"",
-			"kip",
-			"Char_kip",
-			"char-kip",
-			"char_",
-			"char__kip",
-			"char_kip_",
-			"pistol_basic",
-			"wpn_Pistol",
-			"wpn pistol",
-			string.rep("a", 50),
-		} do
+		for _, id in
+			{
+				"",
+				"kip",
+				"Char_kip",
+				"char-kip",
+				"char_",
+				"char__kip",
+				"char_kip_",
+				"pistol_basic",
+				"wpn_Pistol",
+				"wpn pistol",
+				string.rep("a", 50),
+			}
+		do
 			t.ok(not Ids.isValid(id), `{id} phải bị từ chối`)
 		end
 	end)

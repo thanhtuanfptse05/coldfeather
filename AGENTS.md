@@ -11,6 +11,13 @@ Tài liệu gốc về hình ảnh: art bible https://claude.ai/artifact/D85WFgH
 3. PR phải kèm: ảnh render 4 góc (ảnh top-down đặt đầu), output các lệnh tự kiểm tra. Từ khi có place AssetGallery: thêm ảnh model cạnh Kip trong AssetGallery.
 4. Không bao giờ tự merge. Không báo "xong" khi chưa chạy đủ lệnh tự kiểm tra.
 
+## Luật bắt buộc: hỗ trợ mọi ngôn ngữ
+
+Game phải hiển thị được mọi ngôn ngữ Roblox hỗ trợ. Với phần việc của bạn:
+
+- Tên và mô tả item, súng, địch, nhiệm vụ trong `src/Shared/Data/` là **khóa chuỗi** (ví dụ `nameKey = "item.bandage.name"`), không phải chữ tiếng Việt hay tiếng Anh. Chữ thật do Claude thêm vào bảng chuỗi; bạn ghi chữ tiếng Anh và tiếng Việt đề xuất vào mô tả PR.
+- Không vẽ chữ vào model, texture, icon hay ảnh render (biển báo, nhãn thùng dùng ký hiệu hoặc hình, không dùng chữ).
+
 ## Bạn được sửa gì
 
 Chỉ những đường dẫn sau (chi tiết ở `docs/OWNERSHIP.md`; CI chặn nhánh `codex/*` sửa file khác):

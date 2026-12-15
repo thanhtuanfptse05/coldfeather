@@ -53,7 +53,11 @@ function Loader.run(folder: Instance): number
 	for _, entry in entries do
 		local init = entry.module.Init
 		if init then
-			local ok, err = pcall(init, entry.module)
+			local module = entry.module
+			local ok, err = pcall(function()
+				init(module)
+				return true
+			end)
 			if ok then
 				table.insert(ready, entry)
 			else
@@ -68,7 +72,11 @@ function Loader.run(folder: Instance): number
 		local start = entry.module.Start
 		if start then
 			task.spawn(function()
-				local ok, err = pcall(start, entry.module)
+				local module = entry.module
+				local ok, err = pcall(function()
+					start(module)
+					return true
+				end)
 				if not ok then
 					Log.error(`{entry.name}:Start lỗi: {err}`)
 				end
