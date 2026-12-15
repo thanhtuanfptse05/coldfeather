@@ -241,6 +241,17 @@ return function(t)
 				totalEnemies += zone.enemies
 				totalCrates += #zone.crates
 			end
+			-- Quái không được thấy người chơi ngay ở điểm xuất phát (lỗi tìm ra khi chạy thử trong Studio).
+			for _, zone in Layout.Zones do
+				for i, p in zone.patrol do
+					local dx, dz = p.x - Layout.Spawn.x, p.z - Layout.Spawn.z
+					local distance = math.sqrt(dx * dx + dz * dz)
+					t.ok(
+						distance > Config.Enemy.sightRange + 10,
+						`{zone.id} tuần tra {i} chỉ cách điểm xuất phát {math.floor(distance)} stud`
+					)
+				end
+			end
 			t.eq(#Layout.Zones, 3)
 			t.eq(totalEnemies, 8)
 			t.eq(totalCrates, 6)

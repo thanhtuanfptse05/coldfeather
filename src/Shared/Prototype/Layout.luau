@@ -25,7 +25,9 @@ local Layout = {}
 
 Layout.Size = 200
 Layout.WallHeight = 12
-Layout.Spawn = table.freeze({ x = 0, y = 0, z = 85 } :: Vec)
+-- Điểm xuất phát ở góc nam, cách mọi điểm tuần tra xa hơn tầm nhìn của quái (test kiểm tra),
+-- để người chơi tự chọn lúc đi vào khu có quái.
+Layout.Spawn = table.freeze({ x = 35, y = 0, z = 88 } :: Vec)
 
 Layout.Extracts = table.freeze({
 	{ x = -80, y = 0, z = -85 } :: Vec,

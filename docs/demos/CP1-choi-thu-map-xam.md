@@ -111,8 +111,8 @@ Tạo mới (vùng của Claude):
 
 - `src/Shared/Contracts/Remotes.luau`, thêm kiểu vào `src/Shared/Contracts/Types.luau` (chỉ thêm, không đổi kiểu cũ nên không tăng version)
 - `src/Shared/Prototype/Config.luau` và các module logic thuần trong `src/Shared/Prototype/` (`Gun.luau`, `Backpack.luau`, `LootRoll.luau`, `EnemyBrain.luau`, `RaidClock.luau`)
-- `src/Server/Services/`: `GreyboxMapService`, `RemotesService`, `CombatService`, `EnemyService`, `LootService`, `RaidService`
-- `src/Client/Controllers/`: `CameraController`, `MovementController`, `WeaponController`, `HudController`, `LootController`, `RaidResultController`, `EffectsController`
+- `src/Server/Services/`: `RaidService`, `CombatService`, `EnemyService`, `LootService`; dựng map ở `src/Server/Prototype/GreyboxMap.luau`; Remote tạo qua `src/Shared/Util/Net.luau` (khi làm gộp lại cho gọn so với danh sách 6 service ban đầu)
+- `src/Client/Controllers/`: `CameraController`, `CharacterController`, `WeaponController`, `EffectsController`, `HudController`, `InventoryController`, `LootController`, `RaidResultController`; dùng chung `src/Client/Prototype/` (`ClientState`, `Effects`) và `src/Client/UI/` (`Kit`, `ItemRow`)
 - `src/Shared/Localization/Strings.luau` (thêm khoảng 40 khóa en + vi), `src/Shared/Util/Text.luau` và `src/Shared/Localization/Format.luau` (chế độ chữ dài giả)
 - `tests/`: spec cho từng module logic thuần
 - `docs/OWNERSHIP.md` (thêm dòng `src/Shared/Prototype/` thuộc Claude), `docs/DEVLOG.md` (thêm dòng)

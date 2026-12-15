@@ -109,7 +109,8 @@ local function buildExtracts(root: Folder)
 			name = `ExtractBeacon{i}`,
 			size = Vector3.new(2, 14, 2),
 			cframe = CFrame.new(e.x, 7, e.z),
-			color = c.signalOrange,
+			-- Neon cộng Bloom làm màu sáng hẳn lên (ra vàng), nên dùng sắc tối của signal_orange.
+			color = c.signalOrangeShadow,
 			material = Enum.Material.Neon,
 			parent = root,
 		})
@@ -124,10 +125,10 @@ local function buildExtracts(root: Folder)
 			size = Vector3.new(0.2, Config.ExtractRadius * 2, Config.ExtractRadius * 2),
 			cframe = CFrame.new(e.x, 0.1, e.z) * CFrame.Angles(0, 0, math.rad(90)),
 			color = c.signalOrange,
-			material = Enum.Material.Neon,
+			material = Enum.Material.SmoothPlastic,
 			parent = root,
 			canCollide = false,
-			transparency = 0.55,
+			transparency = 0.35,
 			shape = Enum.PartType.Cylinder,
 		}).CanQuery =
 			false

@@ -29,6 +29,7 @@ type Hud = {
 	healthFill: Frame,
 	ammoText: TextLabel,
 	timerText: TextLabel,
+	timerPanel: Frame,
 	statusText: TextLabel,
 	extractPanel: Frame,
 	extractText: TextLabel,
@@ -131,11 +132,12 @@ local function build(): Hud
 	local toastList = Instance.new("Frame")
 	toastList.Name = "Toasts"
 	toastList.BackgroundTransparency = 1
-	toastList.AnchorPoint = Vector2.new(0.5, 1)
-	toastList.Position = UDim2.new(0.5, 0, 1, -190)
+	-- Dưới đồng hồ, để không đè lên cửa sổ thùng ở giữa màn hình.
+	toastList.AnchorPoint = Vector2.new(0.5, 0)
+	toastList.Position = UDim2.new(0.5, 0, 0, 76)
 	toastList.Size = UDim2.fromOffset(0, 0)
 	toastList.AutomaticSize = Enum.AutomaticSize.XY
-	Kit.list(toastList, 4, false, Enum.HorizontalAlignment.Center).VerticalAlignment = Enum.VerticalAlignment.Bottom
+	Kit.list(toastList, 4, false, Enum.HorizontalAlignment.Center).VerticalAlignment = Enum.VerticalAlignment.Top
 	toastList.Parent = gui
 
 	-- Tâm ngắm: vòng nhỏ + 4 vạch, đi theo chuột
@@ -207,6 +209,7 @@ local function build(): Hud
 		healthFill = healthFill,
 		ammoText = ammoText,
 		timerText = timerText,
+		timerPanel = timerPanel,
 		statusText = statusText,
 		extractPanel = extractPanel,
 		extractText = extractText,
@@ -274,7 +277,8 @@ local function renderFrame()
 	local active = ClientState.isActive()
 	local now = workspace:GetServerTimeNow()
 
-	-- Đồng hồ
+	-- Đồng hồ (ẩn khi trận đã kết thúc, sau màn kết quả)
+	hud.timerPanel.Visible = active
 	if snapshot then
 		local remaining = if active then RaidClock.remaining(snapshot.raidEndsAt, now) else 0
 		local minutes, seconds = RaidClock.split(remaining)

@@ -102,6 +102,7 @@ Config.Colors = table.freeze({
 	steelShadow = rgb("#525D67"),
 	parkaRed = rgb("#D6402F"),
 	signalOrange = rgb("#F28A1E"),
+	signalOrangeShadow = rgb("#C96E10"),
 	bootBlack = rgb("#1C1F24"),
 	mercKhaki = rgb("#7D7A4E"),
 	machineYellow = rgb("#E0B12A"),

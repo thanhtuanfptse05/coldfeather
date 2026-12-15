@@ -233,6 +233,11 @@ local function begin(player: Player)
 			end
 		end)
 	end
+	-- Tắt hồi máu tự động mặc định của Roblox (script "Health" trong nhân vật): máu chỉ hồi bằng băng gạc.
+	local regen = character:FindFirstChild("Health")
+	if regen and regen:IsA("Script") then
+		regen:Destroy()
+	end
 	attachGun(character)
 	RaidService.sendSnapshot(player)
 end

@@ -117,14 +117,29 @@ function RaidResultController:Start()
 
 	listTitle = Kit.label(panel, "ListTitle", 18, true)
 	listTitle.LayoutOrder = 4
+	-- Danh sách đồ cuộn được: 12 món vẫn không đẩy khung ra ngoài màn hình.
+	local scroll = Instance.new("ScrollingFrame")
+	scroll.Name = "ItemsScroll"
+	scroll.LayoutOrder = 5
+	scroll.BackgroundTransparency = 1
+	scroll.BorderSizePixel = 0
+	scroll.Size = UDim2.fromOffset(ItemRow.WIDTH + 24, 0)
+	scroll.AutomaticSize = Enum.AutomaticSize.Y
+	scroll.CanvasSize = UDim2.fromOffset(0, 0)
+	scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	scroll.ScrollingDirection = Enum.ScrollingDirection.Y
+	scroll.ScrollBarThickness = 6
+	local limit = Instance.new("UISizeConstraint")
+	limit.MaxSize = Vector2.new(math.huge, 240)
+	limit.Parent = scroll
+	scroll.Parent = panel
 	list = Instance.new("Frame")
 	list.Name = "Items"
-	list.LayoutOrder = 5
 	list.BackgroundTransparency = 1
 	list.AutomaticSize = Enum.AutomaticSize.XY
 	list.Size = UDim2.fromOffset(0, 0)
 	Kit.list(list, 6)
-	list.Parent = panel
+	list.Parent = scroll
 
 	valueText = Kit.label(panel, "Value", 20, true)
 	valueText.LayoutOrder = 6
