@@ -30,7 +30,7 @@ Mở Studio, tạo place **Baseplate**, bấm **Rojo › Connect**, rồi bấm 
 [Coldfeather] Client started v0.0.1 (...)
 ```
 
-và góc dưới phải màn hình có chữ `v0.0.1`.
+và góc dưới phải màn hình có chữ "Phiên bản 0.0.1" (hoặc "Version 0.0.1" nếu Roblox của bạn để tiếng Anh).
 
 ## Kiểm tra trước khi mở PR
 
