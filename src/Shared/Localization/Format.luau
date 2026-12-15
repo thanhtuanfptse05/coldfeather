@@ -92,6 +92,32 @@ function Format.number(n: number, language: string): string
 	return if negative then "-" .. result else result
 end
 
+-- Chữ dài giả để thử UI (chế độ PseudoLongText trong Studio): đổi chữ cái sang dạng có dấu
+-- và kéo dài khoảng 40%, bọc trong [ ] để thấy ngay chữ nào bị cắt ở hai đầu.
+local ACCENTS: { [string]: string } = {
+	a = "á",
+	e = "ë",
+	i = "ï",
+	o = "ö",
+	u = "ü",
+	y = "ÿ",
+	A = "Å",
+	E = "É",
+	I = "Ï",
+	O = "Ø",
+	U = "Ü",
+	n = "ñ",
+	c = "ç",
+}
+function Format.pseudo(text: string): string
+	local accented = string.gsub(text, "%a", function(ch: string): string
+		return ACCENTS[ch] or ch
+	end)
+	local letters = utf8.len(text) or #text
+	local extra = math.max(2, math.ceil(letters * 0.4))
+	return "[" .. accented .. " " .. string.rep("~", extra - 1) .. "]"
+end
+
 -- Kiểm tra cả bảng chuỗi. Trả về danh sách lỗi (rỗng = đạt).
 function Format.validate(strings: { [string]: Entry }): { string }
 	local errors: { string } = {}

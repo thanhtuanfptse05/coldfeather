@@ -38,8 +38,7 @@ function Text.language(): string
 	return Format.languageOf(currentLocale())
 end
 
--- Chữ đã dịch của một khóa, thay sẵn tham số.
-function Text.get(key: string, args: { [string]: any }?): string
+local function translate(key: string, args: { [string]: any }?): string
 	local t = translator
 	if t then
 		local ok, result = pcall(function()
@@ -59,6 +58,22 @@ function Text.get(key: string, args: { [string]: any }?): string
 		return key
 	end
 	return Format.fill(template, args)
+end
+
+-- Chế độ chữ dài giả (chỉ trong Studio): bật thuộc tính PseudoLongText trên Workspace để thử UI
+-- với chữ dài hơn khoảng 40%, như tiếng Đức hay tiếng Nga.
+local PSEUDO_ATTRIBUTE = "PseudoLongText"
+local function pseudoEnabled(): boolean
+	return RunService:IsStudio() and workspace:GetAttribute(PSEUDO_ATTRIBUTE) == true
+end
+
+-- Chữ đã dịch của một khóa, thay sẵn tham số.
+function Text.get(key: string, args: { [string]: any }?): string
+	local text = translate(key, args)
+	if pseudoEnabled() then
+		return Format.pseudo(text)
+	end
+	return text
 end
 
 -- Định dạng số theo ngôn ngữ đang dùng.
@@ -97,6 +112,7 @@ if RunService:IsClient() then
 			Log.warn(`Không lấy được Translator, dùng bảng chuỗi trong repo: {result}`)
 		end
 	end)
+	workspace:GetAttributeChangedSignal(PSEUDO_ATTRIBUTE):Connect(notify)
 	player:GetPropertyChangedSignal("LocaleId"):Connect(function()
 		local ok, result = pcall(function()
 			return LocalizationService:GetTranslatorForPlayerAsync(player)
