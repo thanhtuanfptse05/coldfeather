@@ -1,0 +1,6 @@
+std = "roblox"
+
+[lints]
+# Luau strict + luau-lsp đã kiểm kiểu; selene lo lỗi logic hay gặp.
+shadowing = "warn"
+unused_variable = "deny"

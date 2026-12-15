@@ -1,0 +1,18 @@
+# Thư viện Wally (tạo lại bằng `wally install`)
+/Packages/
+/ServerPackages/
+/DevPackages/
+
+# File sinh ra khi build/kiểm tra
+/build/
+sourcemap.json
+roblox.yml
+globalTypes.d.luau
+*.rbxl.lock
+*.rbxlx.lock
+
+# Máy cá nhân
+.DS_Store
+Thumbs.db
+*.blend1
+__pycache__/

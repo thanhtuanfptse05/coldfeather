@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    name: Định dạng (StyLua)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CompeyDev/setup-rokit@v0.2.1
+      - run: stylua --check src tests tools scripts
+
+  lint:
+    name: Lint (selene)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CompeyDev/setup-rokit@v0.2.1
+      - run: selene src tests tools scripts
+
+  types:
+    name: Kiểm kiểu (luau-lsp strict)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CompeyDev/setup-rokit@v0.2.1
+      - name: Tạo sourcemap và tải định nghĩa kiểu Roblox
+        run: |
+          rojo sourcemap default.project.json --output sourcemap.json
+          curl -fsSL -o globalTypes.d.luau \
+            https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.None.d.luau
+      - name: luau-lsp analyze
+        run: |
+          luau-lsp analyze \
+            --platform=roblox \
+            --sourcemap=sourcemap.json \
+            --definitions=globalTypes.d.luau \
+            --base-luaurc=.luaurc \
+            src
+
+  test:
+    name: Test (Lune) + validator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: CompeyDev/setup-rokit@v0.2.1
+      - run: lune run tests/run
+      - name: Validator của Codex (tools/validate.luau, khi đã có)
+        run: |
+          if [ -f tools/validate.luau ]; then
+            lune run tools/validate
+          else
+            echo "Chưa có tools/validate.luau, bỏ qua."
+          fi
+
+  build:
+    name: Build place (Rojo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CompeyDev/setup-rokit@v0.2.1
+      - name: Cài thư viện Wally (nếu có)
+        run: |
+          if grep -qE '^[a-zA-Z_]+ *= *"' <(sed -n '/dependencies\]/,$p' wally.toml); then
+            wally install
+          else
+            echo "wally.toml chưa có thư viện nào."
+          fi
+      - run: |
+          mkdir -p build
+          rojo build default.project.json --output build/Coldfeather.rbxl
+      - name: Xuất bảng dịch CSV
+        run: lune run scripts/export-localization
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Coldfeather-place
+          path: |
+            build/Coldfeather.rbxl
+            build/localization.csv
+          retention-days: 14
+
+  ownership:
+    name: Vùng sở hữu file
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash .github/scripts/check-ownership.sh
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          BASE_REF: origin/${{ github.base_ref }}
